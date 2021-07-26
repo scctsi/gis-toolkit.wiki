@@ -33,10 +33,12 @@ b.	Create i2b2 project views including Observation_Fact view that include GIS da
 I.	Details for Data preparation
 Table Details:
 _GET RID: Database name -  [CommunityVitalSigns]_
+
+## View that contains hashed patient IDs and Address IDs. Can be exported for use with the GIS Toolkit (Python) 
 ```sql
 CREATE TABLE [dbo].[GIS_Measurement_V2] (
              [P_ID]            [varchar](200)   NULL,
-             [Address_ID]      [int]            NOT NULL,
+             [ADDRESS_ID]      [int]            NOT NULL,
              [GEOLOCATION]     [int]            NULL,
              [SPATIAL_GEOID]   [varchar](50)    NULL,
              [ENTITY]          [varchar](50)    NULL,
@@ -48,6 +50,7 @@ CREATE TABLE [dbo].[GIS_Measurement_V2] (
 ) ON [PRIMARY]
 ```
 
+## Concept table joined with enhanced data elements
 ```sql 
 CREATE TABLE [dbo].[GIS_MeasurementConcept] (
              [MEASURE_TYPE]              [varchar](50)    NULL,
@@ -68,7 +71,7 @@ CREATE TABLE [dbo].[GIS_MeasurementConcept] (
 ```
 
 GIS_Contacts is a view from our PHI table – it contains address information
- 
+## Table merged with Patient IDs and Address IDs and concepts 
 ```sql
 CREATE TABLE [dbo].[GIS_Measurement] (
              [P_ID]                      [varchar](200)      NULL,
