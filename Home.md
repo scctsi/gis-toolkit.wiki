@@ -1,1 +1,1 @@
-Welcome to the gis-toolkit wiki!
+Welcome to the GIS toolkit Wiki
