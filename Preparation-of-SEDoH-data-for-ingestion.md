@@ -1,5 +1,4 @@
 # Overview
-
 The OMOP CDM uses the concept of a visit, which is a patient's encounter with a health care system. SEDoH variables are variables that measure the "exposure" of a patient (or other entity with an address) to a social or environmental condition over a certain period of time. 
 
 In order to map SEDoH variables to an OMOP visit: 
@@ -7,7 +6,6 @@ In order to map SEDoH variables to an OMOP visit:
 2. We created custom concepts (using the support provided by OMOP) for each SEDoH variable.
 
 # Data preparation
-
 1. Combine
    * SEDoH data (**GIS_Measurement_V2**; Schema described below)
    * Patient address data (**GIS_Contacts**; Schema described below)
@@ -20,10 +18,7 @@ The pseudo-visit start and end date is the intersection of the following dates
    * period_end_date
 3. Create/update target table **GIS_measurement**
 
-# Step 3.	Details for data preparation
-Table Details:
-_GET RID: Database name -  [CommunityVitalSigns]_
-
+# Schemas 
 ## Database table that contains enhanced data along with patient IDs and Address IDs.
 ```sql
 CREATE TABLE [dbo].[GIS_Measurement_V2] (
