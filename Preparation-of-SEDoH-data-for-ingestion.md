@@ -8,34 +8,17 @@ In order to map SEDoH variables to an OMOP visit:
 
 # Data preparation
 
-1. Combine 
-   * SEDoH data (GIS_Measurement_V2; Schema described below)
-   * Patient address data (GIS_Contacts; Schema described below)
-   * SEDoH concept table (GIS_Measurement_Concept_V2; Schema described below)
+1. Combine
+   * SEDoH data (**GIS_Measurement_V2**; Schema described below)
+   * Patient address data (**GIS_Contacts**; Schema described below)
+   * SEDoH concept table (**GIS_Measurement_Concept_V2**; Schema described below)
 2. Calculate a pseudo-visit start and end date
 The pseudo-visit start and end date is the intersection of the following dates
    * Entity_Release_start_date
    * Entity_Release_end_date
    * period_start_date
    * period_end_date
-3. 
-c.  Create target table GIS_measurement   table	
-II)	Data integrate into OMOP common data model   
-a.	Create local OMOP concept for all entity
-•	Vocabulary table
-•	Concept table 
-b.	Matching Patient flagged by local patient id
-c.	Create pseudo visit record in OMOP Visit_occurrence table 
-d.	Create OMOP observation table    and refresh it going forward
-III)	Data Integrate into i2b2 Master data base
-a.	Refresh table OBSERVATION_FACT_GIS 
-b.	Create i2b2 project views including Observation_Fact view that include GIS data
-
-
-
-
-
-
+3. Create/update target table **GIS_measurement**
 
 # Step 3.	Details for data preparation
 Table Details:
@@ -109,3 +92,14 @@ CREATE TABLE [dbo].[GIS_Measurement] (
              [SEQUENCE_ID]               [int] IDENTITY(0,1) NOT NULL
 ) ON [PRIMARY]
 ```
+
+II)	Data integrate into OMOP common data model   
+a.	Create local OMOP concept for all entity
+•	Vocabulary table
+•	Concept table 
+b.	Matching Patient flagged by local patient id
+c.	Create pseudo visit record in OMOP Visit_occurrence table 
+d.	Create OMOP observation table    and refresh it going forward
+III)	Data Integrate into i2b2 Master data base
+a.	Refresh table OBSERVATION_FACT_GIS 
+b.	Create i2b2 project views including Observation_Fact view that include GIS data
