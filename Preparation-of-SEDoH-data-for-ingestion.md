@@ -1,9 +1,13 @@
 # Overview
-* Combine SEDoH enhanced Data, Patient address data, and SEDoH concept table  
+1. Combine 
+  * SEDoH data
+  * Patient address data
+  * SEDoH concept table
 a. 
-•	GIS_Measurement_V2   (SEDoH Data)
+•	GIS_Measurement_V2   (SEDoH data)
 •	GIS_Contacts (Patient address data)
-•	GIS_Measurement_Concept_V2 (SEDoH entity - concept)
+•	GIS_Measurement_Concept_V2 (SEDoH concept table)
+
 b. Calculate start and end date
 Each observation record contains: SEDoH data, Patient address GEO coding, Entity concepts, and patient stay date range start data and end data.
 Patients stay date range is the intersection of entity date range and patient address period range, which are from the following dates   
