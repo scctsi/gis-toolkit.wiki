@@ -1,24 +1,24 @@
 # Overview
 
-_The OMOP CDM uses the concept of a visit, which is a patient's encounter with a health care system. SEDoH variables are variables that measure the "exposure" of a patient (or other entity with an address) to a social or environmental condition over a certain period of time. 
+The OMOP CDM uses the concept of a visit, which is a patient's encounter with a health care system. SEDoH variables are variables that measure the "exposure" of a patient (or other entity with an address) to a social or environmental condition over a certain period of time. 
 
 In order to map SEDoH variables to an OMOP visit: 
 1. We created pseudo-visits with a duration = the intersection of a patient's stay at a particular address and the time period for which a SEDoH variable was released. 
-2. We created custom concepts (using the support provided by OMOP) for each SEDoH variable_
+2. We created custom concepts (using the support provided by OMOP) for each SEDoH variable.
+
+# Data preparation
 
 1. Combine 
    * SEDoH data (GIS_Measurement_V2; Schema described below)
    * Patient address data (GIS_Contacts; Schema described below)
    * SEDoH concept table (GIS_Measurement_Concept_V2; Schema described below)
-2. Calculate a 
-
-b. Calculate start and end date
-Each observation record contains: SEDoH data, Patient address GEO coding, Entity concepts, and patient stay date range start data and end data.
-Patients stay date range is the intersection of entity date range and patient address period range, which are from the following dates   
-•	Entity_Release_start_date
-•	Entity_Release_end_date
-•	period_start_date
-•	period_end_date
+2. Calculate a pseudo-visit start and end date
+The pseudo-visit start and end date is the intersection of the following dates
+   * Entity_Release_start_date
+   * Entity_Release_end_date
+   * period_start_date
+   * period_end_date
+3. 
 c.  Create target table GIS_measurement   table	
 II)	Data integrate into OMOP common data model   
 a.	Create local OMOP concept for all entity
