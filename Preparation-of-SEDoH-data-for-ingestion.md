@@ -118,7 +118,7 @@ INNER JOIN [CommunityVitalSigns].[GIS].[GIS_Contacts] c
 ```
 4. Create Index
 5. Merge in GIS Concept
-    UPDATE [CommunityVitalSigns].[dbo].[GIS_Measurement] 
+    UPDATE [CommunityVitalSigns].[dbo].[GIS_Measurement]
        SET [MEASUREMENT_TYPE] = c.[MEASURE_TYPE],
            [TERMINOLOGY] = c.[TERMINOLOGY],
            [TERMINOLOGY_VERSION] = c.[TERMINOLOGY_VERSION],
@@ -132,13 +132,15 @@ INNER JOIN [CommunityVitalSigns].[GIS].[GIS_Contacts] c
            [ENTITY_RELEASE_END_DATE] =  c.[ENTITY_RELEASE_END_DATE],
            [PROVIDER] = c.[PROVIDER],
            [OUTPUT_DATE] = c.[DATE_OUTPUT]
-      FROM [CommunityVitalSigns].[dbo].[GIS_Measurement] m 
-INNER JOIN [CommunityVitalSigns].[dbo].[GIS_MeasurementConcept_V2] c 
-        ON c.entity = m.entity 
-       AND c.attribute_value = m.attribute_value 
+      FROM [CommunityVitalSigns].[dbo].[GIS_Measurement] m
+INNER JOIN [CommunityVitalSigns].[dbo].[GIS_MeasurementConcept_V2] c
+        ON c.entity = m.entity
+       AND c.attribute_value = m.attribute_value
        AND c.[PROVIDER] = m.[PROVIDER]
-7. Delete out of date range records  
-delete from  [CommunityVitalSigns].[dbo].[GIS_Measurement] where (period_start_date > ENTITY_RELEASE_END_DATE )  or (period_end_date <  ENTITY_RELEASE_START_DATE)   
+6. Delete out of date range records
+DELETE FROM [CommunityVitalSigns].[dbo].[GIS_Measurement]
+      WHERE (period_start_date > ENTITY_RELEASE_END_DATE )
+         OR (period_end_date < ENTITY_RELEASE_START_DATE)
 8.	Calculate Start and End Date (merge in address period) 
 --address after release end date -- should be already deleted in previous step
 update  [CommunityVitalSigns].[dbo].[GIS_Measurement]
