@@ -34,7 +34,7 @@ I.	Details for Data preparation
 Table Details:
 _GET RID: Database name -  [CommunityVitalSigns]_
 
-## View that contains hashed patient IDs and Address IDs. Can be exported for use with the GIS Toolkit (Python) 
+## Table that contains enhanced data along with patient IDs and Address IDs.
 ```sql
 CREATE TABLE [dbo].[GIS_Measurement_V2] (
              [P_ID]            [varchar](200)   NULL,
