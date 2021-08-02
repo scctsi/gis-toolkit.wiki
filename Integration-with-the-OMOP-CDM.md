@@ -79,9 +79,15 @@
 | 2000000140  | HOUSING\_LACKVEHICLE|PROPORTION                  | Measurement | GIS-SDoH-ACS         | Meas Type | SEDoH:PctHsngNoVehicle    |
 | 2000000141  | INCOME\_300FPL|PROPORTION                        | Measurement | GIS-SDoH-ACS         | Meas Type | SEDoH:PctIncBelow300FPL   |
 
+# Data load into OMOP CDM
+## Match person using local ID (ID assigned to person during input preparation)
+In order to get the EHR person ID (pm.person_source_value) and the OMOP person ID (pm.person_id):
 
-Visit Visit Visit GIS Visit b. How to match Patient flagged by local patient id
-To get: pm.person_source_value (Cerner personId) pm.person_id (OMOP person_id) By select and join from the following three tables: FROM CommunityVitalSigns.dbo.GIS_Measurement m join Keck_PHI..phi_person p on m.P_ID = p.hash_master_id join Keck_Upgraded_OMOP_v5..person_mapping pm on pm.person_source_value = p.master_id c. Create pseudo visit record in OMOP Visit_occurrence table Pseudo visit - cast(x.person_id as varchar(50)) + '|' +
+```sql 
+FROM CommunityVitalSigns.dbo.GIS_Measurement m join Keck_PHI.phi_person p on m.P_ID = p.hash_master_id join Keck_Upgraded_OMOP_v5.person_mapping pm on pm.person_source_value = p.master_id
+```
+
+Create pseudo visit record in OMOP Visit_occurrence table Pseudo visit - cast(x.person_id as varchar(50)) + '|' +
 cast ( x.address_id as varchar(50) ) + '|' +
 x.PROVIDER + '|' +
 convert(varchar(50),x.START_DATE, 112) as visit_occurrence_source_value,
