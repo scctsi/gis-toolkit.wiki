@@ -1,28 +1,24 @@
-# Overview
+# Intial setup of the OMOP CDM (Creating local OMOP concepts for all entities)
 
-1. **Create local OMOP concept for all entity**
+## **New records in the vocabulary table**
+| vocabulary\_name     | vocabulary\_reference   | vocabulary\_version | vocabulary\_concept\_id | vocabulary\_id       |
+| ---                  | ---                     | ---                 | ---                     | ---                  |
+| GIS-SDoH-ACS         | CTSI CRI GIS Vocabulary | 2016                | 2,000,000,023           | GIS-SDoH-ACS         |
+| GIS-SDoH-CalEPA\_CES | CTSI CRI GIS Vocabulary | 2013                | 2,000,000,024           | GIS-SDoH-CalEPA\_CES |
+| GIS-SDoH-CDC         | CTSI CRI GIS Vocabulary | 2014                | 2,000,000,025           | GIS-SDoH-CDC         |
+| GIS-SDoH-Esri-BA     | CTSI CRI GIS Vocabulary | 2017                | 2,000,000,026           | GIS-SDoH-Esri-BA     |
+| GIS-ENVX-SCEHSC      | CTSI CRI GIS Vocabulary | 1998-2013           | 2,000,000,027           | GIS-ENVX-SCEHSC      |
+| GIS-SDoH-USDA        | CTSI CRI GIS Vocabulary | 2013                | 2,000,000,028           | GIS-SDoH-USDA        |
 
-- **New records in vocabulary table**
-
-| vocabulary\_name | vocabulary\_reference | vocabulary\_version | vocabulary\_concept\_id | vocabulary\_id |
-| --- | --- | --- | --- | --- |
-| GIS-SDoH-ACS | CTSI CRI GIS Vocabulary | 2016 | 2,000,000,023 | GIS-SDoH-ACS |
-| GIS-SDoH-CalEPA\_CES | CTSI CRI GIS Vocabulary | 2013 | 2,000,000,024 | GIS-SDoH-CalEPA\_CES |
-| GIS-SDoH-CDC | CTSI CRI GIS Vocabulary | 2014 | 2,000,000,025 | GIS-SDoH-CDC |
-| GIS-SDoH-Esri-BA | CTSI CRI GIS Vocabulary | 2017 | 2,000,000,026 | GIS-SDoH-Esri-BA |
-| GIS-ENVX-SCEHSC | CTSI CRI GIS Vocabulary | 1998-2013 | 2,000,000,027 | GIS-ENVX-SCEHSC |
-| GIS-SDoH-USDA | CTSI CRI GIS Vocabulary | 2013 | 2,000,000,028 | GIS-SDoH-USDA |
-
-- **New records in Concept table for Vocabulary**
-
-| Concept\_Id | Concept Name | domain\_id | vocabulary\_id | Concept\_Class\_Id | Concept\_code |
-| --- | --- | --- | --- | --- | --- |
-| 2,000,000,023 | GIS-SDoH-ACS | Metadata | vocabulary | vocabulary | GIS-SDoH-ACS |
-| 2,000,000,024 | GIS-SDoH-CalEPA\_CES | Metadata | vocabulary | vocabulary | GIS-SDoH-CalEPA\_CES |
-| 2,000,000,025 | GIS-SDoH-CDC | Metadata | vocabulary | vocabulary | GIS-SDoH-CDC |
-| 2,000,000,026 | GIS-SDoH-Esri-BA | Metadata | vocabulary | vocabulary | GISt-SDoH-Esri-BA |
-| 2,000,000,027 | GIS-ENVX-SCEHSC | Metadata | vocabulary | vocabulary | GIS\_ENVX\_SCEHSC |
-| 2,000,000,028 | GIS-SDoH-USDA | Metadata | vocabulary | vocabulary | GIS-SDoH-USDA |
+## **New records in concept table for vocabulary**
+| Concept\_Id   | Concept Name         | domain\_id | vocabulary\_id | Concept\_Class\_Id | Concept\_code        |
+| ---           | ---                  | ---        | ---            | ---                | ---                  |
+| 2,000,000,023 | GIS-SDoH-ACS         | Metadata   | vocabulary     | vocabulary         | GIS-SDoH-ACS         |
+| 2,000,000,024 | GIS-SDoH-CalEPA\_CES | Metadata   | vocabulary     | vocabulary         | GIS-SDoH-CalEPA\_CES |
+| 2,000,000,025 | GIS-SDoH-CDC         | Metadata   | vocabulary     | vocabulary         | GIS-SDoH-CDC         |
+| 2,000,000,026 | GIS-SDoH-Esri-BA     | Metadata   | vocabulary     | vocabulary         | GISt-SDoH-Esri-BA    |
+| 2,000,000,027 | GIS-ENVX-SCEHSC      | Metadata   | vocabulary     | vocabulary         | GIS\_ENVX\_SCEHSC    |
+| 2,000,000,028 | GIS-SDoH-USDA        | Metadata   | vocabulary     | vocabulary         | GIS-SDoH-USDA        |
 
 - **New records in Concept table for Meas Type**
 
