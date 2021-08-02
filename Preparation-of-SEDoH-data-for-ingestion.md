@@ -1,8 +1,8 @@
 # Overview
 1. Combine 
-  * SEDoH data (GIS_Measurement_V2; Schema described below)
-  * Patient address data (GIS_Contacts; Schema described below)
-  * SEDoH concept table (GIS_Measurement_Concept_V2; Schema described below)
+   * SEDoH data (GIS_Measurement_V2; Schema described below)
+   * Patient address data (GIS_Contacts; Schema described below)
+   * SEDoH concept table (GIS_Measurement_Concept_V2; Schema described below)
 2. Calculate 
 
 b. Calculate start and end date
