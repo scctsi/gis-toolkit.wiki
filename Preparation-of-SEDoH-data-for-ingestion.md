@@ -35,7 +35,7 @@ CREATE TABLE [dbo].[GIS_Measurement_V2] (
 ) ON [PRIMARY]
 ```
 
-## Database table that contains GIS measurement concept Concept table 
+## Database table that contains GIS measurement concepts
 ```sql 
 CREATE TABLE [dbo].[GIS_MeasurementConcept] (
              [MEASURE_TYPE]              [varchar](50)    NULL,
@@ -55,8 +55,9 @@ CREATE TABLE [dbo].[GIS_MeasurementConcept] (
 ) ON [PRIMARY]
 ```
 
-GIS_Contacts is a view from our PHI table – it contains address information
-## Table merged with Patient IDs and Address IDs and concepts 
+NOTE: GIS_Contacts is a view from our PHI table – it contains address information
+
+## Table containing SEDoH values, Patient IDs and Address IDs, and SEDoH concepts 
 ```sql
 CREATE TABLE [dbo].[GIS_Measurement] (
              [P_ID]                      [varchar](200)      NULL,
@@ -89,12 +90,9 @@ CREATE TABLE [dbo].[GIS_Measurement] (
 ```
 
 # Detailed process
-
-Process details: (in SSIS package – PKG_GIS_Preparation)
-1.	Truncate  GIS_Measurement
-2.	Drop Index 
-3.	Fix source data (if needed)   
-4.	Get GIS_Measurement (from GIS_Measurement_V2 and GIS_Contact)
+1. Truncate GIS_Measurement
+2. Drop Index 
+3. Get GIS_Measurement (from GIS_Measurement_V2 and GIS_Contact)
 SELECT 
        m.[P_ID]
       ,m.[Address_ID]
