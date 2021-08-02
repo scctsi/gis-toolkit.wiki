@@ -34,54 +34,53 @@
 
 ### 4. For GIS measurements
 
-| concept\_id | concept\_name | domain\_id | vocabulary\_id | concept\_class\_id | concept\_code |
-| --- | --- | --- | --- | --- | --- |
-| 2000000100 | SOCIAL\_VULNERABILITY|INDEX | Measurement | GIS-SDoH-CDC | Meas Type | SEDoH:SVI |
-| 2000000101 | INEQUALITY|GINI\_INDEX | Measurement | GIS-SDoH-ACS | Meas Type | SEDoH:Gini |
-| 2000000102 | OLDAGE\_DEPENDENCY|RATIO | Measurement | GIS-SDoH-ACS | Meas Type | SEDoH:OldAgeDR |
-| 2000000103 | OZONE|MEAN PPM | Measurement | GIS-SDoH-CalEPA\_CES | Meas Type | SEDoH:O3 |
-| 2000000104 | PM2.5|MEAN µg/m³ | Measurement | GIS-SDoH-CalEPA\_CES | Meas Type | SEDoH:PM2.5 |
-| 2000000105 | WATER\_CONTAMINANTS|INDEX | Measurement | GIS-SDoH-CalEPA\_CES | Meas Type | SEDoH:DWQI |
-| 2000000106 | ALCOHOL\_ACCESS|RATIO | Measurement | GIS-SDoH-Esri-BA | Meas Type | SEDoH:LiqStrDen |
-| 2000000107 | FOOD\_ACCESS|LOWACCESS\_POPULATION | Measurement | GIS-SDoH-USDA | Meas Type | SEDoH:PctLowFoodAccess |
-| 2000000108 | FOOD\_ACCESS|LOWACCESS\_TRACT | Measurement | GIS-SDoH-USDA | Meas Type | SEDoH:LowFoodAccessTract |
-| 2000000109 | HOUSING\_MEDIANAGE|YEAR\_BUILT | Measurement | GIS-SDoH-ACS | Meas Type | SEDoH:HsngMedianYear |
-| 2000000110 | HOUSING\_LACKINTERNET|PROPORTION | Measurement | GIS-SDoH-ACS | Meas Type | SEDoH:PctHsngNoInternet |
-| 2000000111 | POP\_DENSITY|POP\_SQKM | Measurement | GIS-SDoH-ACS | Meas Type | SEDoH:PopDen |
-| 2000000112 | HISPANIC|N | Measurement | GIS-SDoH-ACS | Meas Type | SEDoH:PctNonHispanic |
-| 2000000113 | HISPANIC|Y | Measurement | GIS-SDoH-ACS | Meas Type | SEDoH:PctHispanic |
-| 2000000114 | RACE|1 | Measurement | GIS-SDoH-ACS | Meas Type | SEDoH:PctAIAN |
-| 2000000115 | RACE|2 | Measurement | GIS-SDoH-ACS | Meas Type | SEDoH:PctAsian |
-| 2000000116 | RACE|3 | Measurement | GIS-SDoH-ACS | Meas Type | SEDoH:PctBlack |
-| 2000000117 | RACE|4 | Measurement | GIS-SDoH-ACS | Meas Type | SEDoH:PctNHOPI |
-| 2000000118 | RACE|5 | Measurement | GIS-SDoH-ACS | Meas Type | SEDoH:PctWhite |
-| 2000000119 | RACE|6 | Measurement | GIS-SDoH-ACS | Meas Type | SEDoH:PctMultRace |
-| 2000000120 | RACE|OT | Measurement | GIS-SDoH-ACS | Meas Type | SEDoH:PctOtherRace |
-| 2000000121 | INCOME\_100FPL|PROPORTION | Measurement | GIS-SDoH-ACS | Meas Type | SEDoH:PctIncBelow100FPL |
-| 2000000122 | INCOME\_200FPL|PROPORTION | Measurement | GIS-SDoH-ACS | Meas Type | SEDoH:PctIncBelow200FPL |
-| 2000000123 | EDUCATION|PCT\_withDegree | Measurement | GIS-SDoH-ACS | Meas Type | SEDoH:PctBachelors |
-| 2000000124 | INCOME|AMOUNT\_USD | Measurement | GIS-SDoH-ACS | Meas Type | SEDoH:MedIncome |
-| 2000000125 | UNEMPLOYMENT|PROPORTION | Measurement | GIS-SDoH-ACS | Meas Type | SEDoH:UnempRate |
-| 2000000126 | OZONE|MEAN PPB | Measurement | GIS-ENVX-SCEHSC | Meas Type | SEDoH:KeckO3 |
-| 2000000127 | NO2|MEAN PPB | Measurement | GIS-ENVX-SCEHSC | Meas Type | SEDoH:KeckNO2 |
-| 2000000128 | PM10|MEAN µg/m³ | Measurement | GIS-ENVX-SCEHSC | Meas Type | SEDoH:KeckPM10 |
-| 2000000129 | PM2.5|MEAN µg/m³ | Measurement | GIS-ENVX-SCEHSC | Meas Type | SEDoH:KeckPM2.5 |
-| 2000000130 | ASTHMA\_ER\_VISITS|RATIO | Measurement | GIS-SDoH-CalEPA\_CES | Meas Type | SEDoH:AsthmaERFreq |
-| 2000000131 | CHILD\_DEPENDENCY|RATIO | Measurement | GIS-SDoH-ACS | Meas Type | SEDoH:ChildDR |
-| 2000000132 | EDUCATION|PCT\_HSGrad | Measurement | GIS-SDoH-ACS | Meas Type | SEDoH:PctHSGrads |
-| 2000000133 | FOOD\_SNAP|PROPORTION | Measurement | GIS-SDoH-ACS | Meas Type | SEDoH:PctSNAP |
-| 2000000134 | LTD\_ENGLISH|PROPORTION | Measurement | GIS-SDoH-ACS | Meas Type | SEDoH:PctLmtdEnglish |
-| 2000000135 | SB535\_DISADVANTAGED|SB535\_DISADVANTAGED\_TRACT | Measurement | GIS-SDoH-CalEPA\_CES | Meas Type | SEDoH:SB535DisadvCmnty |
-| 2000000136 | HOUSING\_LACKBEDROOM|PROPORTION | Measurement | GIS-SDoH-ACS | Meas Type | SEDoH:PctHsngNoBedrooms |
-| 2000000137 | HOUSING\_LACKCOMPUTER|PROPORTION | Measurement | GIS-SDoH-ACS | Meas Type | SEDoH:PctHsngNoComputer |
-| 2000000138 | HOUSING\_LACKKITCHEN|PROPORTION | Measurement | GIS-SDoH-ACS | Meas Type | SEDoH:PctHsngLackKitchen |
-| 2000000139 | HOUSING\_LACKPLUMBING|PROPORTION | Measurement | GIS-SDoH-ACS | Meas Type | SEDoH:PctHsngLackPlumbing |
-| 2000000140 | HOUSING\_LACKVEHICLE|PROPORTION | Measurement | GIS-SDoH-ACS | Meas Type | SEDoH:PctHsngNoVehicle |
-| 2000000141 | INCOME\_300FPL|PROPORTION | Measurement | GIS-SDoH-ACS | Meas Type | SEDoH:PctIncBelow300FPL |
+| concept\_id | concept\_name                                    | domain\_id  | vocabulary\_id       | concept\_class\_id | concept\_code    |
+| ---         | ---                                              | ---         | ---                  | ---       | ---                       |
+| 2000000100  | SOCIAL\_VULNERABILITY|INDEX                      | Measurement | GIS-SDoH-CDC         | Meas Type | SEDoH:SVI                 |
+| 2000000101  | INEQUALITY|GINI\_INDEX                           | Measurement | GIS-SDoH-ACS         | Meas Type | SEDoH:Gini                |
+| 2000000102  | OLDAGE\_DEPENDENCY|RATIO                         | Measurement | GIS-SDoH-ACS         | Meas Type | SEDoH:OldAgeDR            |
+| 2000000103  | OZONE|MEAN PPM                                   | Measurement | GIS-SDoH-CalEPA\_CES | Meas Type | SEDoH:O3                  |
+| 2000000104  | PM2.5|MEAN µg/m³                                 | Measurement | GIS-SDoH-CalEPA\_CES | Meas Type | SEDoH:PM2.5               |
+| 2000000105  | WATER\_CONTAMINANTS|INDEX                        | Measurement | GIS-SDoH-CalEPA\_CES | Meas Type | SEDoH:DWQI                |
+| 2000000106  | ALCOHOL\_ACCESS|RATIO                            | Measurement | GIS-SDoH-Esri-BA     | Meas Type | SEDoH:LiqStrDen           |
+| 2000000107  | FOOD\_ACCESS|LOWACCESS\_POPULATION               | Measurement | GIS-SDoH-USDA        | Meas Type | SEDoH:PctLowFoodAccess    |
+| 2000000108  | FOOD\_ACCESS|LOWACCESS\_TRACT                    | Measurement | GIS-SDoH-USDA        | Meas Type | SEDoH:LowFoodAccessTract  |
+| 2000000109  | HOUSING\_MEDIANAGE|YEAR\_BUILT                   | Measurement | GIS-SDoH-ACS         | Meas Type | SEDoH:HsngMedianYear      |
+| 2000000110  | HOUSING\_LACKINTERNET|PROPORTION                 | Measurement | GIS-SDoH-ACS         | Meas Type | SEDoH:PctHsngNoInternet   |
+| 2000000111  | POP\_DENSITY|POP\_SQKM                           | Measurement | GIS-SDoH-ACS         | Meas Type | SEDoH:PopDen              | 
+| 2000000112  | HISPANIC|N                                       | Measurement | GIS-SDoH-ACS         | Meas Type | SEDoH:PctNonHispanic      |
+| 2000000113  | HISPANIC|Y                                       | Measurement | GIS-SDoH-ACS         | Meas Type | SEDoH:PctHispanic         |
+| 2000000114  | RACE|1                                           | Measurement | GIS-SDoH-ACS         | Meas Type | SEDoH:PctAIAN             |
+| 2000000115  | RACE|2                                           | Measurement | GIS-SDoH-ACS         | Meas Type | SEDoH:PctAsian            |
+| 2000000116  | RACE|3                                           | Measurement | GIS-SDoH-ACS         | Meas Type | SEDoH:PctBlack            |
+| 2000000117  | RACE|4                                           | Measurement | GIS-SDoH-ACS         | Meas Type | SEDoH:PctNHOPI            |
+| 2000000118  | RACE|5                                           | Measurement | GIS-SDoH-ACS         | Meas Type | SEDoH:PctWhite            |
+| 2000000119  | RACE|6                                           | Measurement | GIS-SDoH-ACS         | Meas Type | SEDoH:PctMultRace         |
+| 2000000120  | RACE|OT                                          | Measurement | GIS-SDoH-ACS         | Meas Type | SEDoH:PctOtherRace        |
+| 2000000121  | INCOME\_100FPL|PROPORTION                        | Measurement | GIS-SDoH-ACS         | Meas Type | SEDoH:PctIncBelow100FPL   |
+| 2000000122  | INCOME\_200FPL|PROPORTION                        | Measurement | GIS-SDoH-ACS         | Meas Type | SEDoH:PctIncBelow200FPL   |
+| 2000000123  | EDUCATION|PCT\_withDegree                        | Measurement | GIS-SDoH-ACS         | Meas Type | SEDoH:PctBachelors        |
+| 2000000124  | INCOME|AMOUNT\_USD                               | Measurement | GIS-SDoH-ACS         | Meas Type | SEDoH:MedIncome           |
+| 2000000125  | UNEMPLOYMENT|PROPORTION                          | Measurement | GIS-SDoH-ACS         | Meas Type | SEDoH:UnempRate           |
+| 2000000126  | OZONE|MEAN PPB                                   | Measurement | GIS-ENVX-SCEHSC      | Meas Type | SEDoH:KeckO3              |
+| 2000000127  | NO2|MEAN PPB                                     | Measurement | GIS-ENVX-SCEHSC      | Meas Type | SEDoH:KeckNO2             |
+| 2000000128  | PM10|MEAN µg/m³                                  | Measurement | GIS-ENVX-SCEHSC      | Meas Type | SEDoH:KeckPM10            |
+| 2000000129  | PM2.5|MEAN µg/m³                                 | Measurement | GIS-ENVX-SCEHSC      | Meas Type | SEDoH:KeckPM2.5           |
+| 2000000130  | ASTHMA\_ER\_VISITS|RATIO                         | Measurement | GIS-SDoH-CalEPA\_CES | Meas Type | SEDoH:AsthmaERFreq        |
+| 2000000131  | CHILD\_DEPENDENCY|RATIO                          | Measurement | GIS-SDoH-ACS         | Meas Type | SEDoH:ChildDR             |
+| 2000000132  | EDUCATION|PCT\_HSGrad                            | Measurement | GIS-SDoH-ACS         | Meas Type | SEDoH:PctHSGrads          |
+| 2000000133  | FOOD\_SNAP|PROPORTION                            | Measurement | GIS-SDoH-ACS         | Meas Type | SEDoH:PctSNAP             |
+| 2000000134  | LTD\_ENGLISH|PROPORTION                          | Measurement | GIS-SDoH-ACS         | Meas Type | SEDoH:PctLmtdEnglish      |
+| 2000000135  | SB535\_DISADVANTAGED|SB535\_DISADVANTAGED\_TRACT | Measurement | GIS-SDoH-CalEPA\_CES | Meas Type | SEDoH:SB535DisadvCmnty    |
+| 2000000136  | HOUSING\_LACKBEDROOM|PROPORTION                  | Measurement | GIS-SDoH-ACS         | Meas Type | SEDoH:PctHsngNoBedrooms   |
+| 2000000137  | HOUSING\_LACKCOMPUTER|PROPORTION                 | Measurement | GIS-SDoH-ACS         | Meas Type | SEDoH:PctHsngNoComputer   |
+| 2000000138  | HOUSING\_LACKKITCHEN|PROPORTION                  | Measurement | GIS-SDoH-ACS         | Meas Type | SEDoH:PctHsngLackKitchen  |
+| 2000000139  | HOUSING\_LACKPLUMBING|PROPORTION                 | Measurement | GIS-SDoH-ACS         | Meas Type | SEDoH:PctHsngLackPlumbing |
+| 2000000140  | HOUSING\_LACKVEHICLE|PROPORTION                  | Measurement | GIS-SDoH-ACS         | Meas Type | SEDoH:PctHsngNoVehicle    |
+| 2000000141  | INCOME\_300FPL|PROPORTION                        | Measurement | GIS-SDoH-ACS         | Meas Type | SEDoH:PctIncBelow300FPL   |
 
 
-II) Details of Data integrate into OMOP common data model a. Create local OMOP concept for all entity • New records in vocabulary table
-vocabulary_name vocabulary_reference vocabulary_version vocabulary_concept_id vocabulary_id GIS-SDoH-ACS CTSI CRI GIS Vocabulary 2016 2,000,000,023 GIS-SDoH-ACS GIS-SDoH-CalEPA_CES CTSI CRI GIS Vocabulary 2013 2,000,000,024 GIS-SDoH-CalEPA_CES GIS-SDoH-CDC CTSI CRI GIS Vocabulary 2014 2,000,000,025 GIS-SDoH-CDC GIS-SDoH-Esri-BA CTSI CRI GIS Vocabulary 2017 2,000,000,026 GIS-SDoH-Esri-BA GIS-ENVX-SCEHSC CTSI CRI GIS Vocabulary 1998-2013 2,000,000,027 GIS-ENVX-SCEHSC GIS-SDoH-USDA CTSI CRI GIS Vocabulary 2013 2,000,000,028 GIS-SDoH-USDA • New records in Concept table for Vocabulary Concept_Id Concept Name domain_id vocabulary_id Concept_Class_Id Concept_code 2,000,000,023 GIS-SDoH-ACS Metadata vocabulary vocabulary GIS-SDoH-ACS 2,000,000,024 GIS-SDoH-CalEPA_CES Metadata vocabulary vocabulary GIS-SDoH-CalEPA_CES 2,000,000,025 GIS-SDoH-CDC Metadata vocabulary vocabulary GIS-SDoH-CDC 2,000,000,026 GIS-SDoH-Esri-BA Metadata vocabulary vocabulary GISt-SDoH-Esri-BA 2,000,000,027 GIS-ENVX-SCEHSC Metadata vocabulary vocabulary GIS_ENVX_SCEHSC 2,000,000,028 GIS-SDoH-USDA Metadata vocabulary vocabulary GIS-SDoH-USDA • New records in Concept table for Meas Type Concept_Id Concept Name domain_id vocabulary_id Concept_Class_Id Concept_code 2,000,000,029 GIS Survey Type Concept Meas Type Meas Type GIS Survey 2,000,000,030 GIS ENV Type Concept Meas Type Meas Type GIS ENV • New records in Concept table for Visit Concept_Id Concept Name domain_id vocabulary_id Concept_Class_Id Concept_code 2,000,000,031 GIS Visit Visit Visit Visit GIS Visit b. How to match Patient flagged by local patient id
+Visit Visit Visit GIS Visit b. How to match Patient flagged by local patient id
 To get: pm.person_source_value (Cerner personId) pm.person_id (OMOP person_id) By select and join from the following three tables: FROM CommunityVitalSigns.dbo.GIS_Measurement m join Keck_PHI..phi_person p on m.P_ID = p.hash_master_id join Keck_Upgraded_OMOP_v5..person_mapping pm on pm.person_source_value = p.master_id c. Create pseudo visit record in OMOP Visit_occurrence table Pseudo visit - cast(x.person_id as varchar(50)) + '|' +
 cast ( x.address_id as varchar(50) ) + '|' +
 x.PROVIDER + '|' +
