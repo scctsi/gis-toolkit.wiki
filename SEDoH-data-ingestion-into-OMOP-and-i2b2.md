@@ -30,11 +30,11 @@ b.	Create i2b2 project views including Observation_Fact view that include GIS da
 
 
 
-I.	Details for Data preparation
+# Step 3.	Details for data preparation
 Table Details:
 _GET RID: Database name -  [CommunityVitalSigns]_
 
-## Table that contains enhanced data along with patient IDs and Address IDs.
+## Database table that contains enhanced data along with patient IDs and Address IDs.
 ```sql
 CREATE TABLE [dbo].[GIS_Measurement_V2] (
              [P_ID]            [varchar](200)   NULL,
@@ -50,7 +50,7 @@ CREATE TABLE [dbo].[GIS_Measurement_V2] (
 ) ON [PRIMARY]
 ```
 
-## Concept table joined with enhanced data elements
+## Database table that contains GIS measurement concept Concept table 
 ```sql 
 CREATE TABLE [dbo].[GIS_MeasurementConcept] (
              [MEASURE_TYPE]              [varchar](50)    NULL,
