@@ -118,6 +118,7 @@ INNER JOIN [CommunityVitalSigns].[GIS].[GIS_Contacts] c
 ```
 4. Create Index
 5. Merge in GIS Concept
+```sql
     UPDATE [CommunityVitalSigns].[dbo].[GIS_Measurement]
        SET [MEASUREMENT_TYPE] = c.[MEASURE_TYPE],
            [TERMINOLOGY] = c.[TERMINOLOGY],
@@ -137,42 +138,51 @@ INNER JOIN [CommunityVitalSigns].[dbo].[GIS_MeasurementConcept_V2] c
         ON c.entity = m.entity
        AND c.attribute_value = m.attribute_value
        AND c.[PROVIDER] = m.[PROVIDER]
+```
 6. Delete out of date range records
+```sql
 DELETE FROM [CommunityVitalSigns].[dbo].[GIS_Measurement]
-      WHERE (period_start_date > ENTITY_RELEASE_END_DATE )
+      WHERE (period_start_date > ENTITY_RELEASE_END_DATE)
          OR (period_end_date < ENTITY_RELEASE_START_DATE)
-8.	Calculate Start and End Date (merge in address period) 
+```
+7. Calculate pseudo-visit start and end Date (merge in address period) 
+```sql
 --address after release end date -- should be already deleted in previous step
-update  [CommunityVitalSigns].[dbo].[GIS_Measurement]
-set START_DATE = NULL,  END_DATE = NULL
-from [CommunityVitalSigns].[dbo].[GIS_Measurement]  where period_start_date > ENTITY_RELEASE_END_DATE
- 
+UPDATE [CommunityVitalSigns].[dbo].[GIS_Measurement]
+   SET START_DATE = NULL, END_DATE = NULL
+  FROM [CommunityVitalSigns].[dbo].[GIS_Measurement]
+ WHERE period_start_date > ENTITY_RELEASE_END_DATE
+
 --address before release start date -- should be already deleted in previous step
-update  [CommunityVitalSigns].[dbo].[GIS_Measurement]
-set START_DATE = NULL,  END_DATE = NULL
-from [CommunityVitalSigns].[dbo].[GIS_Measurement]  where period_end_date < ENTITY_RELEASE_START_DATE 
- 
+UPDATE [CommunityVitalSigns].[dbo].[GIS_Measurement]
+   SET START_DATE = NULL, END_DATE = NULL
+  FROM [CommunityVitalSigns].[dbo].[GIS_Measurement]  
+ WHERE period_end_date < ENTITY_RELEASE_START_DATE
+
 --address start before release start date
-update  [CommunityVitalSigns].[dbo].[GIS_Measurement]
-set START_DATE = ENTITY_RELEASE_START_DATE
-from [CommunityVitalSigns].[dbo].[GIS_Measurement]  where period_start_date <= ENTITY_RELEASE_START_DATE
+UPDATE [CommunityVitalSigns].[dbo].[GIS_Measurement]
+   SET START_DATE = ENTITY_RELEASE_START_DATE
+  FROM [CommunityVitalSigns].[dbo].[GIS_Measurement]  
+ WHERE period_start_date <= ENTITY_RELEASE_START_DATE
  
 --address start after release start date
-update  [CommunityVitalSigns].[dbo].[GIS_Measurement]
-set START_DATE = period_start_date
-from [CommunityVitalSigns].[dbo].[GIS_Measurement]  where period_start_date > ENTITY_RELEASE_START_DATE
+UPDATE [CommunityVitalSigns].[dbo].[GIS_Measurement]
+   SET START_DATE = period_start_date
+  FROM [CommunityVitalSigns].[dbo].[GIS_Measurement]
+ WHERE period_start_date > ENTITY_RELEASE_START_DATE
  
 -- address end before release end date
-update  [CommunityVitalSigns].[dbo].[GIS_Measurement]
-set END_DATE = period_end_date
-from [CommunityVitalSigns].[dbo].[GIS_Measurement]  where period_end_date <= ENTITY_RELEASE_END_DATE
+UPDATE [CommunityVitalSigns].[dbo].[GIS_Measurement]
+   SET END_DATE = period_end_date
+  FROM [CommunityVitalSigns].[dbo].[GIS_Measurement]  
+ WHERE period_end_date <= ENTITY_RELEASE_END_DATE
  
 --address end after release end date
-update  [CommunityVitalSigns].[dbo].[GIS_Measurement]
-set END_DATE = ENTITY_RELEASE_END_DATE
-from [CommunityVitalSigns].[dbo].[GIS_Measurement]  where period_end_date > ENTITY_RELEASE_END_DATE
-
-NOTE: End of load  
+UPDATE [CommunityVitalSigns].[dbo].[GIS_Measurement]
+   SET END_DATE = ENTITY_RELEASE_END_DATE
+  FROM [CommunityVitalSigns].[dbo].[GIS_Measurement]  
+ WHERE period_end_date > ENTITY_RELEASE_END_DATE
+```
 
 II)	Data integrate into OMOP common data model   
 a.	Create local OMOP concept for all entity
