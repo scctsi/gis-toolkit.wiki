@@ -93,26 +93,29 @@ CREATE TABLE [dbo].[GIS_Measurement] (
 1. Truncate GIS_Measurement
 2. Drop Index 
 3. Get GIS_Measurement (from GIS_Measurement_V2 and GIS_Contact)
-SELECT 
-       m.[P_ID]
-      ,m.[Address_ID]
-      ,[GEOLOCATION]
-      ,[SPATIAL_GEOID]
-      ,[ENTITY]
-      ,[NUMERIC]
-      ,[ATTRIBUTE_VALUE]
-  ,[PROVIDER]
-      ,[ERROR]
-      ,[OUTPUT_DATE]
-  ,c.[period_start_date]
-      ,c.[period_end_date]
-  ,c.LOAD_DATE
-  FROM [CommunityVitalSigns].[dbo].[GIS_Measurement_V2] m 
-  INNER JOIN [CommunityVitalSigns].[GIS].[GIS_Contacts] c on c.p_id= m.p_id and c.address_id = m.Address_ID
-  WHERE  m.[P_ID] IS NOT NULL and 
-         m.[Address_ID] IS NOT NULL and
- m.[NUMERIC] <> -99 and
- m.[NUMERIC] <> -9999 
+```sql
+    SELECT m.[P_ID],
+           m.[Address_ID],
+           [GEOLOCATION],
+           [SPATIAL_GEOID],
+           [ENTITY],
+           [NUMERIC],
+           [ATTRIBUTE_VALUE],
+           [PROVIDER],
+           [ERROR],
+           [OUTPUT_DATE],
+           c.[period_start_date],
+           c.[period_end_date],
+           c.LOAD_DATE
+      FROM [CommunityVitalSigns].[dbo].[GIS_Measurement_V2] m 
+INNER JOIN [CommunityVitalSigns].[GIS].[GIS_Contacts] c 
+        ON c.p_id= m.p_id 
+       AND c.address_id = m.Address_ID
+     WHERE m.[P_ID] IS NOT NULL 
+       AND m.[Address_ID] IS NOT NULL 
+       AND m.[NUMERIC] <> -99 and
+       AND m.[NUMERIC] <> -9999 
+```
 
 5.	Create Index
 6.	Merge in GIS Concept
