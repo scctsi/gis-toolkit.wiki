@@ -2,7 +2,7 @@
 
 The process of enhancing an OMOP data warehouse and integrating with the i2b2 web application consists of these broad steps:
 
-1. **Input data preparation**: Prepare a database view to export address data (attached to entities like patients) in a data warehouse
+1. **[Input data preparation](https://github.com/scctsi/gis-toolkit/wiki/Input-data-preparation)**: Prepare a database view to export address data (attached to entities like patients) in a data warehouse
 2. **Enhancement with SEDoH values**: Run the Python script on the exported data to geocode addresses and enhance with the SEDoH variables
 3. **Data preparation for ingestion**: Import data, match with the entities associated with the addresses, and merge with SEDoH concepts
 4. **Integration with the OMOP CDM**: Setup OMOP CDM and import enhanced data into OMOP tables
