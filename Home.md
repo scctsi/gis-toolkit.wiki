@@ -1,1 +1,1 @@
-home
+# Integrating SEDoH variables into the OMOP CDM and the i2b2 web application
