@@ -1,5 +1,6 @@
-# Step 3. Editing Enhanced 
-a. Combine SEDoH Data, Patient address data, and SEDoH concept table  
+# Overview
+* Combine SEDoH enhanced Data, Patient address data, and SEDoH concept table  
+a. 
 •	GIS_Measurement_V2   (SEDoH Data)
 •	GIS_Contacts (Patient address data)
 •	GIS_Measurement_Concept_V2 (SEDoH entity - concept)
