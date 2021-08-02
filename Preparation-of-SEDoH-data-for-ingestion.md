@@ -1,12 +1,9 @@
 # Overview
 1. Combine 
-  * SEDoH data
-  * Patient address data
-  * SEDoH concept table
-a. 
-•	GIS_Measurement_V2   (SEDoH data)
-•	GIS_Contacts (Patient address data)
-•	GIS_Measurement_Concept_V2 (SEDoH concept table)
+  * SEDoH data (GIS_Measurement_V2; Schema described below)
+  * Patient address data (GIS_Contacts; Schema described below)
+  * SEDoH concept table (GIS_Measurement_Concept_V2; Schema described below)
+2. Calculate 
 
 b. Calculate start and end date
 Each observation record contains: SEDoH data, Patient address GEO coding, Entity concepts, and patient stay date range start data and end data.
