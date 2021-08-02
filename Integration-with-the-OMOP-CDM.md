@@ -1,6 +1,6 @@
 # Intial setup of the OMOP CDM (Creating local OMOP concepts for all entities)
 
-## **New records in the vocabulary table**
+## New records in the vocabulary table
 | vocabulary\_name     | vocabulary\_reference   | vocabulary\_version | vocabulary\_concept\_id | vocabulary\_id       |
 | ---                  | ---                     | ---                 | ---                     | ---                  |
 | GIS-SDoH-ACS         | CTSI CRI GIS Vocabulary | 2016                | 2,000,000,023           | GIS-SDoH-ACS         |
@@ -10,7 +10,8 @@
 | GIS-ENVX-SCEHSC      | CTSI CRI GIS Vocabulary | 1998-2013           | 2,000,000,027           | GIS-ENVX-SCEHSC      |
 | GIS-SDoH-USDA        | CTSI CRI GIS Vocabulary | 2013                | 2,000,000,028           | GIS-SDoH-USDA        |
 
-## **New records in concept table for vocabulary**
+## New records in concept table
+### 1. For Vocabulary
 | Concept\_Id   | Concept Name         | domain\_id | vocabulary\_id | Concept\_Class\_Id | Concept\_code        |
 | ---           | ---                  | ---        | ---            | ---                | ---                  |
 | 2,000,000,023 | GIS-SDoH-ACS         | Metadata   | vocabulary     | vocabulary         | GIS-SDoH-ACS         |
@@ -20,20 +21,18 @@
 | 2,000,000,027 | GIS-ENVX-SCEHSC      | Metadata   | vocabulary     | vocabulary         | GIS\_ENVX\_SCEHSC    |
 | 2,000,000,028 | GIS-SDoH-USDA        | Metadata   | vocabulary     | vocabulary         | GIS-SDoH-USDA        |
 
-- **New records in Concept table for Meas Type**
+### 2. For Meas Type
+| Concept\_Id   | Concept Name | domain\_id   | vocabulary\_id | Concept\_Class\_Id | Concept\_code |
+| ---           | ---          | ---          | ---            | ---                | ---           |
+| 2,000,000,029 | GIS Survey   | Type Concept | Meas Type      | Meas Type          | GIS Survey    |
+| 2,000,000,030 | GIS ENV      | Type Concept | Meas Type      | Meas Type          | GIS ENV       |
 
-| Concept\_Id | Concept Name | domain\_id | vocabulary\_id | Concept\_Class\_Id | Concept\_code |
-| --- | --- | --- | --- | --- | --- |
-| 2,000,000,029 | GIS Survey | Type Concept | Meas Type | Meas Type | GIS Survey |
-| 2,000,000,030 | GIS ENV | Type Concept | Meas Type | Meas Type | GIS ENV |
+### 3. For Visit
+| Concept\_Id   | Concept Name | domain\_id | vocabulary\_id | Concept\_Class\_Id | Concept\_code |
+| ---           | ---          | ---        | ---            | ---                | ---           |
+| 2,000,000,031 | GIS Visit    | Visit      | Visit          | Visit              | GIS Visit     |
 
-- **New records in Concept table for Visit**
-
-| Concept\_Id | Concept Name | domain\_id | vocabulary\_id | Concept\_Class\_Id | Concept\_code |
-| --- | --- | --- | --- | --- | --- |
-| 2,000,000,031 | GIS Visit | Visit | Visit | Visit | GIS Visit |
-
-- **New records in concept table for GIS measurements**
+### 4. For GIS measurements
 
 | concept\_id | concept\_name | domain\_id | vocabulary\_id | concept\_class\_id | concept\_code |
 | --- | --- | --- | --- | --- | --- |
