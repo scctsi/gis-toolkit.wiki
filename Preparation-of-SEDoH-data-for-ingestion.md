@@ -88,6 +88,88 @@ CREATE TABLE [dbo].[GIS_Measurement] (
 ) ON [PRIMARY]
 ```
 
+# Detailed process
+
+Process details: (in SSIS package – PKG_GIS_Preparation)
+1.	Truncate  GIS_Measurement
+2.	Drop Index 
+3.	Fix source data (if needed)   
+4.	Get GIS_Measurement (from GIS_Measurement_V2 and GIS_Contact)
+SELECT 
+       m.[P_ID]
+      ,m.[Address_ID]
+      ,[GEOLOCATION]
+      ,[SPATIAL_GEOID]
+      ,[ENTITY]
+      ,[NUMERIC]
+      ,[ATTRIBUTE_VALUE]
+  ,[PROVIDER]
+      ,[ERROR]
+      ,[OUTPUT_DATE]
+  ,c.[period_start_date]
+      ,c.[period_end_date]
+  ,c.LOAD_DATE
+  FROM [CommunityVitalSigns].[dbo].[GIS_Measurement_V2] m 
+  INNER JOIN [CommunityVitalSigns].[GIS].[GIS_Contacts] c on c.p_id= m.p_id and c.address_id = m.Address_ID
+  WHERE  m.[P_ID] IS NOT NULL and 
+         m.[Address_ID] IS NOT NULL and
+ m.[NUMERIC] <> -99 and
+ m.[NUMERIC] <> -9999 
+
+5.	Create Index
+6.	Merge in GIS Concept
+update [CommunityVitalSigns].[dbo].[GIS_Measurement] 
+set [MEASUREMENT_TYPE] =  c.[MEASURE_TYPE],
+    [TERMINOLOGY] = c.[TERMINOLOGY],
+[TERMINOLOGY_VERSION] = c.[TERMINOLOGY_VERSION],
+    [TERMINOLOGY_CODE_ID] =  c.[TERMINOLOGY_CODE_ID],
+    [ATTRIBUTE_VALUE] =  c.[ATTRIBUTE_VALUE],
+    [RAW_ATTRIBUTE_DESC] =  c.[RAW_ATTRIBUTE_DESC],
+    [NUMERIC_TYPE] = c.[NUMERIC_TYPE],
+    [ERROR_TYPE] = c.ERROR_TYPE,
+[ENTITY_RELEASE_YEAR] = c.[ENTITY_RELEASE_YEAR],
+    [ENTITY_RELEASE_START_DATE] = c.[ENTITY_RELEASE_START_DATE],
+    [ENTITY_RELEASE_END_DATE] =  c.[ENTITY_RELEASE_END_DATE],
+    [PROVIDER] = c.[PROVIDER],
+[OUTPUT_DATE] = c.[DATE_OUTPUT]
+FROM [CommunityVitalSigns].[dbo].[GIS_Measurement] m 
+inner join [CommunityVitalSigns].[dbo].[GIS_MeasurementConcept_V2] c 
+on c.entity = m.entity and c.attribute_value = m.attribute_value and c.[PROVIDER] = m.[PROVIDER]
+7.	Delete out of date range records  
+delete from  [CommunityVitalSigns].[dbo].[GIS_Measurement] where (period_start_date > ENTITY_RELEASE_END_DATE )  or (period_end_date <  ENTITY_RELEASE_START_DATE)   
+8.	Calculate Start and End Date (merge in address period) 
+--address after release end date -- should be already deleted in previous step
+update  [CommunityVitalSigns].[dbo].[GIS_Measurement]
+set START_DATE = NULL,  END_DATE = NULL
+from [CommunityVitalSigns].[dbo].[GIS_Measurement]  where period_start_date > ENTITY_RELEASE_END_DATE
+ 
+--address before release start date -- should be already deleted in previous step
+update  [CommunityVitalSigns].[dbo].[GIS_Measurement]
+set START_DATE = NULL,  END_DATE = NULL
+from [CommunityVitalSigns].[dbo].[GIS_Measurement]  where period_end_date < ENTITY_RELEASE_START_DATE 
+ 
+--address start before release start date
+update  [CommunityVitalSigns].[dbo].[GIS_Measurement]
+set START_DATE = ENTITY_RELEASE_START_DATE
+from [CommunityVitalSigns].[dbo].[GIS_Measurement]  where period_start_date <= ENTITY_RELEASE_START_DATE
+ 
+--address start after release start date
+update  [CommunityVitalSigns].[dbo].[GIS_Measurement]
+set START_DATE = period_start_date
+from [CommunityVitalSigns].[dbo].[GIS_Measurement]  where period_start_date > ENTITY_RELEASE_START_DATE
+ 
+-- address end before release end date
+update  [CommunityVitalSigns].[dbo].[GIS_Measurement]
+set END_DATE = period_end_date
+from [CommunityVitalSigns].[dbo].[GIS_Measurement]  where period_end_date <= ENTITY_RELEASE_END_DATE
+ 
+--address end after release end date
+update  [CommunityVitalSigns].[dbo].[GIS_Measurement]
+set END_DATE = ENTITY_RELEASE_END_DATE
+from [CommunityVitalSigns].[dbo].[GIS_Measurement]  where period_end_date > ENTITY_RELEASE_END_DATE
+
+NOTE: End of load  
+
 II)	Data integrate into OMOP common data model   
 a.	Create local OMOP concept for all entity
 •	Vocabulary table
