@@ -145,7 +145,7 @@ DELETE FROM [CommunityVitalSigns].[dbo].[GIS_Measurement]
       WHERE (period_start_date > ENTITY_RELEASE_END_DATE)
          OR (period_end_date < ENTITY_RELEASE_START_DATE)
 ```
-7. Calculate pseudo-visit start and end Date (merge in address period) 
+7. Calculate pseudo-visit start and end date (merge in address period) 
 ```sql
 --address after release end date -- should be already deleted in previous step
 UPDATE [CommunityVitalSigns].[dbo].[GIS_Measurement]
