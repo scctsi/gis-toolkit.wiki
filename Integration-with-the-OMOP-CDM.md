@@ -211,7 +211,7 @@ CAST(pm.person_id as varchar(50)) + '|' + CAST(address_id as varchar(50)) + '|' 
 5. Update visit_occurrence_id 
 7. Update observation_gis
 ```sql
-SET  visit_occurrence_id = v.visit_occurrence_id 
+ SET  visit_occurrence_id = v.visit_occurrence_id 
 FROM observation_gis o
 JOIN visit_occurrence v ON v.visit_occurrence_source_value = o.visit_occurrence_source_value
 ```
