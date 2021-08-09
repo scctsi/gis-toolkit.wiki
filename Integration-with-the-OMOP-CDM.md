@@ -90,13 +90,18 @@
 In order to get the EHR person ID (pm.person_source_value) and the OMOP person ID (pm.person_id):
 
 ```sql 
-FROM CommunityVitalSigns.dbo.GIS_Measurement m join Keck_PHI.phi_person p on m.P_ID = p.hash_master_id join Keck_Upgraded_OMOP_v5.person_mapping pm on pm.person_source_value = p.master_id
+FROM CommunityVitalSigns.dbo.GIS_Measurement m 
+JOIN Keck_PHI.phi_person p 
+  ON m.P_ID = p.hash_master_id 
+JOIN Keck_Upgraded_OMOP_v5.person_mapping pm 
+  ON pm.person_source_value = p.master_id
 ```
 
-Create pseudo visit record in OMOP Visit_occurrence table Pseudo visit - cast(x.person_id as varchar(50)) + '|' +
-cast ( x.address_id as varchar(50) ) + '|' +
-x.PROVIDER + '|' +
-convert(varchar(50),x.START_DATE, 112) as visit_occurrence_source_value,
+## Create pseudo-visit record in visit_occurrence table 
+   CAST(x.person_id as varchar(50)) + '|' +
+   CAST(x.address_id as varchar(50)) + '|' + x.PROVIDER + '|' +
+CONVERT(varchar(50),x.START_DATE, 112) 
+    AS visit_occurrence_source_value
 
 Source: select
 cast(x.person_id as varchar(50)) + '|' +
