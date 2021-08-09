@@ -176,7 +176,7 @@ GO
 2. Drop index
 3. Get entity (for processing by batches)
 ```sql 
-SELECT entity 
+  SELECT entity 
     FROM CommunityVitalSigns.dbo.GIS_Measurement 
    WHERE entity IS NOT NULL 
      AND entity <> '' 
