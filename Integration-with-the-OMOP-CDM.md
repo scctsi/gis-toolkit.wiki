@@ -6,7 +6,7 @@
 
 # Intial setup of the OMOP CDM (Creating local OMOP concepts for all entities)
 
-## New records in the vocabulary table
+## New records in vocabulary table
 | vocabulary\_name     | vocabulary\_reference   | vocabulary\_version | vocabulary\_concept\_id | vocabulary\_id       |
 | ---                  | ---                     | ---                 | ---                     | ---                  |
 | GIS-SDoH-ACS         | CTSI CRI GIS Vocabulary | 2016                | 2,000,000,023           | GIS-SDoH-ACS         |
