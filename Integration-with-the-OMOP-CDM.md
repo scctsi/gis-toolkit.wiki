@@ -184,7 +184,7 @@ GROUP BY entity
 ```
 ### Loop through batches (source)
 ```sql 
-SELECT pm.person_id AS [person_id], pm.person_source_value AS [person_source_value], entity+'|' + ATTRIBUTE_VALUE AS [observation_source_value], stc.target_concept_id AS [observation_concept_id], c.concept_name AS [observation_source_value_desc], c.concept_id AS [observation_source_concept_id], CAST(m.start_date as date) AS [observation_date], m.start_date AS [observation_datetime], 
+ SELECT pm.person_id AS [person_id], pm.person_source_value AS [person_source_value], entity+'|' + ATTRIBUTE_VALUE AS [observation_source_value], stc.target_concept_id AS [observation_concept_id], c.concept_name AS [observation_source_value_desc], c.concept_id AS [observation_source_concept_id], CAST(m.start_date as date) AS [observation_date], m.start_date AS [observation_datetime], 
 (SELECT concept_id 
    FROM Keck_Upgraded_OMOP_v5..concept 
   WHERE concept_name = 'GIS Survey' 
