@@ -130,27 +130,88 @@ CONVERT(varchar(50),x.START_DATE, 112) AS visit_occurrence_source_value
 GROUP BY pm.person_source_value, pm.person_id, address_id, m.spatial_geoid, m.provider, m.START_DATE , m.END_DATE) x
 ```
 
-Destination: Visit_occurrence table CREATE TABLE [dbo].[visit_occurrence]( [visit_occurrence_id] [int] IDENTITY(1,1) NOT NULL, [visit_occurrence_source_value] varchar NULL, [person_id] [int] NOT NULL, [person_source_value] varchar NULL, [visit_concept_id] [int] NOT NULL, [visit_source_value] varchar NULL, [visit_source_concept_id] [int] NULL, [visit_start_date] [date] NOT NULL, [visit_start_datetime] datetime2 NULL, [visit_end_date] [date] NOT NULL, [visit_end_datetime] datetime2 NULL, [visit_type_concept_id] [int] NOT NULL, [visit_type_source_value] varchar NULL, [visit_type_source_concept_id] [int] NULL, [provider_id] [int] NULL, [provider_source_value] varchar NULL, [care_site_id] [int] NULL, [care_site_source_value] varchar NULL, [admitting_concept_id] [int] NULL, [admitting_source_concept_id] [int] NULL, [admitting_source_value] varchar NULL, [admitting_source_source_concept_id] [int] NULL, [discharge_to_concept_id] [int] NULL, [discharge_to_source_value] varchar NULL, [discharge_to_source_concept_id] [int] NULL, [preceding_visit_occurrence_id] [int] NULL, [reason_for_visit] varchar NULL, [Row_Status_CD] varchar NULL, [Row_Status_Desc] varchar NULL, [Src_System_Date] [datetime] NULL, [Load_Cycle_ID] [int] NULL, [Load_Date] [datetime] NULL, [Load_User_ID] varchar NULL, [med_service_source_value] varchar NULL, CONSTRAINT [xpk_visit_occurrence] PRIMARY KEY NONCLUSTERED ( [visit_occurrence_id] ASC )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY] ) ON [PRIMARY] GO Audit: Update Audit table d. Create OMOP observation table
+### Destination (visit_occurrence table)
+```sql
+CREATE TABLE [dbo].[visit_occurrence] (
+             [visit_occurrence_id] [int] IDENTITY(1,1) NOT NULL, 
+             [visit_occurrence_source_value] varchar NULL, 
+             [person_id] [int] NOT NULL, 
+             [person_source_value] varchar NULL, 
+             [visit_concept_id] [int] NOT NULL, 
+             [visit_source_value] varchar NULL, 
+             [visit_source_concept_id] [int] NULL, 
+             [visit_start_date] [date] NOT NULL, 
+             [visit_start_datetime] datetime2 NULL, 
+             [visit_end_date] [date] NOT NULL, 
+             [visit_end_datetime] datetime2 NULL, 
+             [visit_type_concept_id] [int] NOT NULL, 
+             [visit_type_source_value] varchar NULL, 
+             [visit_type_source_concept_id] [int] NULL, 
+             [provider_id] [int] NULL, 
+             [provider_source_value] varchar NULL, 
+             [care_site_id] [int] NULL, 
+             [care_site_source_value] varchar NULL, 
+             [admitting_concept_id] [int] NULL, 
+             [admitting_source_concept_id] [int] NULL, 
+             [admitting_source_value] varchar NULL, 
+             [admitting_source_source_concept_id] [int] NULL, 
+             [discharge_to_concept_id] [int] NULL, 
+             [discharge_to_source_value] varchar NULL, 
+             [discharge_to_source_concept_id] [int] NULL, 
+             [preceding_visit_occurrence_id] [int] NULL, 
+             [reason_for_visit] varchar NULL, 
+             [Row_Status_CD] varchar NULL, 
+             [Row_Status_Desc] varchar NULL, 
+             [Src_System_Date] [datetime] NULL, 
+             [Load_Cycle_ID] [int] NULL, 
+             [Load_Date] [datetime] NULL, 
+             [Load_User_ID] varchar NULL, 
+             [med_service_source_value] varchar NULL, 
+CONSTRAINT [xpk_visit_occurrence] PRIMARY KEY NONCLUSTERED ([visit_occurrence_id] ASC) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY] ) ON [PRIMARY] 
+GO 
+```
 
-Truncate observation_gis
-
-Drop Index
-
-Get entity (for processing by batches select entity FROM CommunityVitalSigns.dbo.GIS_Measurement where entity is not null and entity <> '' group by entity
-
-Loop through batches • source select pm.person_id as [person_id], pm.person_source_value as [person_source_value], entity+'|' + ATTRIBUTE_VALUE as [observation_source_value], stc.target_concept_id as [observation_concept_id], c.concept_name as [observation_source_value_desc], c.concept_id as [observation_source_concept_id], cast (m.start_date as date) as [observation_date], m.start_date as [observation_datetime], (select concept_id from Keck_Upgraded_OMOP_v5..concept where concept_name = 'GIS Survey' and vocabulary_id = 'Meas Type') as [observation_type_concept_id], (select concept_id from Keck_Upgraded_OMOP_v5..concept where concept_name = 'GIS Survey' and vocabulary_id = 'Meas Type') as [observation_type_source_concept_id], 'GIS Survey' as [observation_type_source_value], NUMERIC as value_as_number, stc.target_vocabulary_id as [vocabulary_id] ,
-stc.target_domain_id as [domain_id], Numeric_Type as [unit_source_value],
--1 as [visit_occurrence_id], -- will update later cast(pm.person_id as varchar(50)) + '|' +
-cast (address_id as varchar(50) ) + '|' +
-PROVIDER + '|' +
-convert(varchar(50),START_DATE, 112) as visit_occurrence_source_value , cast (m.end_date as date) as [observation_end_date], m.end_date as [observation_end_datetime] FROM CommunityVitalSigns.dbo.GIS_Measurement m join Keck_PHI..phi_person p on m.P_ID = p.hash_master_id join Keck_Upgraded_OMOP_v5..person_mapping pm on pm.person_source_value = p.master_id
-join Keck_Upgraded_OMOP_v5..concept c on c.concept_name = entity+'|' + ATTRIBUTE_VALUE
-and c.vocabulary_id = 'GIS-' + measurement_type + '-' + case when [provider] = 'Esri Business Analyst' then 'Esri-BA' else provider end join Keck_Upgraded_OMOP_v5..source_to_concept_map stc on stc.source_concept_id = c.concept_id where entity = ? • Destination Observation_gis (a separate observation table)
-
-• Update Audit table 5. Create Index 6. Update visit_occurrence_id update observation_Gis
-set visit_occurrence_id = v.visit_occurrence_id from observation_gis o
-join visit_occurrence v on v.visit_occurrence_source_value = o.visit_occurrence_source_value
-
-III)	Data Integrate into i2b2 Master data base
-a.	Refresh table OBSERVATION_FACT_GIS 
-b.	Create i2b2 project views including Observation_Fact view that include GIS data
+## Create OMOP observation table
+1. Truncate observation_gis
+2. Drop index
+3. Get entity (for processing by batches)
+```sql 
+SELECT entity 
+    FROM CommunityVitalSigns.dbo.GIS_Measurement 
+   WHERE entity IS NOT NULL 
+     AND entity <> '' 
+GROUP BY entity
+```
+### Loop through batches (source)
+```sql 
+SELECT pm.person_id AS [person_id], pm.person_source_value AS [person_source_value], entity+'|' + ATTRIBUTE_VALUE AS [observation_source_value], stc.target_concept_id AS [observation_concept_id], c.concept_name AS [observation_source_value_desc], c.concept_id AS [observation_source_concept_id], CAST(m.start_date as date) AS [observation_date], m.start_date AS [observation_datetime], 
+(SELECT concept_id 
+   FROM Keck_Upgraded_OMOP_v5..concept 
+  WHERE concept_name = 'GIS Survey' 
+    AND vocabulary_id = 'Meas Type') AS [observation_type_concept_id], 
+(SELECT concept_id 
+   FROM Keck_Upgraded_OMOP_v5..concept 
+  WHERE concept_name = 'GIS Survey' 
+    AND vocabulary_id = 'Meas Type') AS [observation_type_source_concept_id], 'GIS Survey' AS [observation_type_source_value], NUMERIC AS value_as_number, stc.target_vocabulary_id AS [vocabulary_id], stc.target_domain_id AS [domain_id], Numeric_Type AS [unit_source_value], -1 as [visit_occurrence_id], -- will update later 
+CAST(pm.person_id as varchar(50)) + '|' + CAST(address_id as varchar(50)) + '|' + PROVIDER + '|' + CONVERT(varchar(50),START_DATE, 112) AS visit_occurrence_source_value, CAST(m.end_date AS date) AS [observation_end_date], m.end_date AS [observation_end_datetime] 
+   FROM CommunityVitalSigns.dbo.GIS_Measurement m 
+   JOIN Keck_PHI..phi_person p ON m.P_ID = p.hash_master_id 
+   JOIN Keck_Upgraded_OMOP_v5..person_mapping pm ON pm.person_source_value = p.master_id
+   JOIN Keck_Upgraded_OMOP_v5..concept c ON c.concept_name = entity + '|' + ATTRIBUTE_VALUE
+    AND c.vocabulary_id = 'GIS-' + measurement_type + '-' + 
+   CASE 
+       WHEN [provider] = 'Esri Business Analyst' 
+       THEN 'Esri-BA' 
+       ELSE provider 
+    END 
+   JOIN Keck_Upgraded_OMOP_v5..source_to_concept_map stc ON stc.source_concept_id = c.concept_id where entity = ? 
+```
+### Destination (observation_gis - a separate observation table)
+4. Create Index 
+5. Update visit_occurrence_id 
+7. Update observation_gis
+```sql
+SET  visit_occurrence_id = v.visit_occurrence_id 
+FROM observation_gis o
+JOIN visit_occurrence v ON v.visit_occurrence_source_value = o.visit_occurrence_source_value
+```
