@@ -10,4 +10,4 @@ Run the following command:
 python main.py
 ```
 
-A file named 'geocoded.xlsx' will be placed in the output directory after the program has finished geocoding (if applicable) and applying SEDoH enhancements to the input file.
+A file named 'enhanced.xlsx' will be placed in the output directory after the program has finished geocoding (if applicable) and applying SEDoH enhancements to the input file.
