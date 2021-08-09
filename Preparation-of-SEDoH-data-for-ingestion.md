@@ -183,14 +183,3 @@ UPDATE [CommunityVitalSigns].[dbo].[GIS_Measurement]
   FROM [CommunityVitalSigns].[dbo].[GIS_Measurement]  
  WHERE period_end_date > ENTITY_RELEASE_END_DATE
 ```
-
-II)	Data integrate into OMOP common data model   
-a.	Create local OMOP concept for all entity
-•	Vocabulary table
-•	Concept table 
-b.	Matching Patient flagged by local patient id
-c.	Create pseudo visit record in OMOP Visit_occurrence table 
-d.	Create OMOP observation table    and refresh it going forward
-III)	Data Integrate into i2b2 Master data base
-a.	Refresh table OBSERVATION_FACT_GIS 
-b.	Create i2b2 project views including Observation_Fact view that include GIS data
