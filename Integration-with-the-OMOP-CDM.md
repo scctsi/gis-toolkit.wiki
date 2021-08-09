@@ -200,8 +200,7 @@ CAST(pm.person_id as varchar(50)) + '|' + CAST(address_id as varchar(50)) + '|' 
    JOIN Keck_Upgraded_OMOP_v5..concept c ON c.concept_name = entity + '|' + ATTRIBUTE_VALUE
     AND c.vocabulary_id = 'GIS-' + measurement_type + '-' + 
    CASE 
-       WHEN [provider] = 'Esri Business Analyst' 
-       THEN 'Esri-BA' 
+       WHEN [provider] = 'Esri Business Analyst' THEN 'Esri-BA' 
        ELSE provider 
     END 
    JOIN Keck_Upgraded_OMOP_v5..source_to_concept_map stc ON stc.source_concept_id = c.concept_id where entity = ? 
