@@ -1,10 +1,8 @@
 # Overview
-a.	Create local OMOP concept for all entity
-•	Vocabulary table
-•	Concept table 
-b.	Matching Patient flagged by local patient id
-c.	Create pseudo visit record in OMOP Visit_occurrence table 
-d.	Create OMOP observation table    and refresh it going forward
+1. Create a local OMOP concept for all entities in the vocabulary table and the concept table
+2. Match patient IDs to local patient IDs
+3. Create pseudo visit records in visit_occurrence table 
+d. Create OMOP observation table and refresh it going forward
 
 # Intial setup of the OMOP CDM (Creating local OMOP concepts for all entities)
 
