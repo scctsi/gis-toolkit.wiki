@@ -4,6 +4,8 @@ The input folder has a sample of the two different input files that the Python p
 * **A file with a Geocoded FIPS identifier - geocoded.xlsx**: The required column is SPATIAL_GEOID and consists of a code that is the "state FIPS" + "county FIPS" + "census tract" concatenated together. Please ensure that this column is set to a String format so that Excel does not drop the leading zero(s). 
 
 NOTE: The python program currently supports .csv, .xls and .xlsx files.
+
+Run the following command:
 ```
 python main.py
 ```
