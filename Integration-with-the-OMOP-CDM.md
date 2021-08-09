@@ -1,3 +1,11 @@
+# Overview
+a.	Create local OMOP concept for all entity
+•	Vocabulary table
+•	Concept table 
+b.	Matching Patient flagged by local patient id
+c.	Create pseudo visit record in OMOP Visit_occurrence table 
+d.	Create OMOP observation table    and refresh it going forward
+
 # Intial setup of the OMOP CDM (Creating local OMOP concepts for all entities)
 
 ## New records in the vocabulary table
@@ -118,3 +126,7 @@ and c.vocabulary_id = 'GIS-' + measurement_type + '-' + case when [provider] = '
 • Update Audit table 5. Create Index 6. Update visit_occurrence_id update observation_Gis
 set visit_occurrence_id = v.visit_occurrence_id from observation_gis o
 join visit_occurrence v on v.visit_occurrence_source_value = o.visit_occurrence_source_value
+
+III)	Data Integrate into i2b2 Master data base
+a.	Refresh table OBSERVATION_FACT_GIS 
+b.	Create i2b2 project views including Observation_Fact view that include GIS data
