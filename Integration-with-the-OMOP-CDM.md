@@ -101,16 +101,35 @@ JOIN Keck_Upgraded_OMOP_v5.person_mapping pm
 ```sql
    CAST(x.person_id as varchar(50)) + '|' +
    CAST(x.address_id as varchar(50)) + '|' + x.PROVIDER + '|' +
-CONVERT(varchar(50),x.START_DATE, 112) 
-    AS visit_occurrence_source_value
+CONVERT(varchar(50),x.START_DATE, 112) AS visit_occurrence_source_value
 ```
 
-Source: select
-cast(x.person_id as varchar(50)) + '|' +
-cast ( x.address_id as varchar(50) ) + '|' +
-x.PROVIDER + '|' +
-convert(varchar(50),x.START_DATE, 112) as visit_occurrence_source_value, x.person_id, x.person_source_value as person_source_value, (select concept_id from Keck_Upgraded_OMOP_v5..concept where concept_name = 'GIS VIsit' and vocabulary_id = 'visit') as visit_concept_id, 'GIS Visit' as visit_source_value, (select concept_id from Keck_Upgraded_OMOP_v5..concept where concept_name = 'GIS VIsit' and vocabulary_id = 'visit') as visit_source_concept_id, x.START_DATE as visit_start_date, x.END_DATE as visit_end_date, 0 as visit_type_concept_id , spatial_geoid as care_site_source_value FROM (select pm.person_source_value , pm.person_id, address_id, spatial_geoid, provider, m.START_DATE , m.END_DATE FROM CommunityVitalSigns.dbo.GIS_Measurement m join Keck_PHI..phi_person p on m.P_ID = p.hash_master_id join Keck_Upgraded_OMOP_v5..person_mapping pm on pm.person_source_value = p.master_id where P_ID is not null and P_Id <> '' and pm.person_id is not null and m.START_DATE is not null and m.START_DATE <> ''
-group by pm.person_source_value, pm.person_id, address_id, m.spatial_geoid, m.provider, m.START_DATE , m.END_DATE ) x
+### Source
+```sql
+ SELECT CAST(x.person_id as varchar(50)) + '|' + CAST(x.address_id as varchar(50)) + '|' + x.PROVIDER + '|' + CONVERT(varchar(50),x.START_DATE, 112) AS visit_occurrence_source_value, x.person_id, x.person_source_value AS person_source_value, 
+ (SELECT concept_id 
+    FROM Keck_Upgraded_OMOP_v5..concept 
+   WHERE concept_name = 'GIS VIsit' 
+     AND vocabulary_id = 'visit') AS visit_concept_id, 'GIS Visit' AS visit_source_value, 
+ (SELECT concept_id 
+    FROM Keck_Upgraded_OMOP_v5..concept 
+   WHERE concept_name = 'GIS VIsit' 
+     AND vocabulary_id = 'visit') AS visit_source_concept_id, x.START_DATE AS visit_start_date, x.END_DATE AS visit_end_date, 0 AS visit_type_concept_id, spatial_geoid AS care_site_source_value 
+    FROM (
+  SELECT pm.person_source_value, pm.person_id, address_id, spatial_geoid, provider, m.START_DATE, m.END_DATE 
+    FROM CommunityVitalSigns.dbo.GIS_Measurement m 
+    JOIN Keck_PHI..phi_person p 
+      ON m.P_ID = p.hash_master_id 
+    JOIN Keck_Upgraded_OMOP_v5..person_mapping pm 
+      ON pm.person_source_value = p.master_id 
+   WHERE P_ID IS NOT NULL 
+     AND P_ID <> '' 
+     AND pm.person_id IS NOT NULL
+     AND m.START_DATE IS NOT NULL 
+     AND m.START_DATE <> ''
+GROUP BY pm.person_source_value, pm.person_id, address_id, m.spatial_geoid, m.provider, m.START_DATE , m.END_DATE) x
+```
+
 Destination: Visit_occurrence table CREATE TABLE [dbo].[visit_occurrence]( [visit_occurrence_id] [int] IDENTITY(1,1) NOT NULL, [visit_occurrence_source_value] varchar NULL, [person_id] [int] NOT NULL, [person_source_value] varchar NULL, [visit_concept_id] [int] NOT NULL, [visit_source_value] varchar NULL, [visit_source_concept_id] [int] NULL, [visit_start_date] [date] NOT NULL, [visit_start_datetime] datetime2 NULL, [visit_end_date] [date] NOT NULL, [visit_end_datetime] datetime2 NULL, [visit_type_concept_id] [int] NOT NULL, [visit_type_source_value] varchar NULL, [visit_type_source_concept_id] [int] NULL, [provider_id] [int] NULL, [provider_source_value] varchar NULL, [care_site_id] [int] NULL, [care_site_source_value] varchar NULL, [admitting_concept_id] [int] NULL, [admitting_source_concept_id] [int] NULL, [admitting_source_value] varchar NULL, [admitting_source_source_concept_id] [int] NULL, [discharge_to_concept_id] [int] NULL, [discharge_to_source_value] varchar NULL, [discharge_to_source_concept_id] [int] NULL, [preceding_visit_occurrence_id] [int] NULL, [reason_for_visit] varchar NULL, [Row_Status_CD] varchar NULL, [Row_Status_Desc] varchar NULL, [Src_System_Date] [datetime] NULL, [Load_Cycle_ID] [int] NULL, [Load_Date] [datetime] NULL, [Load_User_ID] varchar NULL, [med_service_source_value] varchar NULL, CONSTRAINT [xpk_visit_occurrence] PRIMARY KEY NONCLUSTERED ( [visit_occurrence_id] ASC )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY] ) ON [PRIMARY] GO Audit: Update Audit table d. Create OMOP observation table
 
 Truncate observation_gis
