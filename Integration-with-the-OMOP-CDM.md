@@ -98,10 +98,12 @@ JOIN Keck_Upgraded_OMOP_v5.person_mapping pm
 ```
 
 ## Create pseudo-visit record in visit_occurrence table 
+```sql
    CAST(x.person_id as varchar(50)) + '|' +
    CAST(x.address_id as varchar(50)) + '|' + x.PROVIDER + '|' +
 CONVERT(varchar(50),x.START_DATE, 112) 
     AS visit_occurrence_source_value
+```
 
 Source: select
 cast(x.person_id as varchar(50)) + '|' +
