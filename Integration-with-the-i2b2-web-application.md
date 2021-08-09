@@ -1,3 +1,4 @@
+# Overview
 ## Refresh table OBSERVATION_FACT_GIS
 ```sql
 CREATE TABLE [dbo].[OBSERVATION_FACT_GIS](
@@ -84,5 +85,13 @@ LEFT JOIN Keck_Upgraded_OMOP_v5.dbo.CONCEPT OBS_CODE
 LEFT JOIN Keck_Upgraded_OMOP_v5.dbo.CONCEPT OBS_TYPE 
         ON OBS.OBSERVATION_TYPE_CONCEPT_ID = OBS_TYPE.CONCEPT_ID 
      WHERE OBSERVATION_Source_CONCEPT_ID = ?
+```
+
+## Create i2b2 project views including Observation_Fact view that include GIS data
+```sql
+CREATE VIEW [ACT].[V_OBSERVATION_FACT_GIS] AS 
+     SELECT * 
+       FROM Keck_i2b2Master..OBSERVATION_FACT_GIS
+GO
 ```
 
